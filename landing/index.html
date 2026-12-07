@@ -1,38 +1,331 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alejandro Ruiz</title>
-  <meta name="description" content="Espacio personal de Alejandro Ruiz, bajo la marca Sano y Punto.">
-  <link rel="icon" href="/tesis/favicon.svg" type="image/svg+xml">
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
-      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#faf7f2;color:#1f2a24}
-    main{max-width:480px;width:100%}
-    h1{font-size:2rem;margin:0 0 .25rem}
-    p{margin:0 0 1.5rem;color:#55645b}
-    a.card{display:block;padding:16px 18px;border:1px solid #e3ddd0;border-radius:12px;
-      background:#fff;color:inherit;text-decoration:none;transition:border-color .15s}
-    a.card:hover{border-color:#2f7d4f}
-    a.card strong{display:block}
-    a.card span{font-size:.9rem;color:#55645b}
-    @media (prefers-color-scheme:dark){
-      body{background:#141a16;color:#eef2ee}
-      p,a.card span{color:#a7b4ab}
-      a.card{background:#1b231e;border-color:#2b362f}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alejandro Ruiz · IA, CRM y Automatización</title>
+<meta name="description" content="Alejandro Ruiz: especialista en IA, CRM y automatización. Convierto procesos manuales en sistemas con IA. Hoja de vida interactiva.">
+<meta property="og:title" content="Alejandro Ruiz · IA, CRM y Automatización">
+<meta property="og:description" content="Convierto procesos manuales en sistemas con IA. Mira mi trabajo, mis resultados y descarga mi hoja de vida.">
+<meta property="og:image" content="/foto.jpg">
+<link rel="icon" href="/tesis/favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#0c110e; --bg2:#121a15; --card:#16201a; --line:#25332a; --txt:#eef3ee; --mut:#9bb0a2;
+  --g:#3fcf7a; --g2:#2f7d4f; --amb:#f2c14e; --rad:18px;
+  --f:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:#faf7f2; --bg2:#f1ece1; --card:#ffffff; --line:#e3ddd0; --txt:#1a241e; --mut:#57685d; --g:#1f8f50; --g2:#2f7d4f; --amb:#b8860b}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--f);background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:84px 0;position:relative}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin-bottom:10px;letter-spacing:-.02em}
+.eyebrow{color:var(--g);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.lead{color:var(--mut);max-width:640px;margin-bottom:38px}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(63,207,122,.16),transparent 65%);transform:translate(-50%,-50%);left:50%;top:30%;transition:left .25s,top .25s}
+main,nav,footer{position:relative;z-index:1}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav b{letter-spacing:-.01em}
+nav b i{color:var(--g);font-style:normal}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.9rem;color:var(--mut)}
+nav ul a:hover{color:var(--g)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--g),var(--amb));width:0;z-index:30}
+@media(max-width:720px){nav ul{display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;font-size:.82rem;color:var(--mut);margin-bottom:22px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 var(--g);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.035em;margin-bottom:18px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--g),var(--amb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(1.1rem,2.6vw,1.5rem);color:var(--mut);min-height:2em;margin-bottom:14px}
+.role span{color:var(--txt);font-weight:600;border-right:2px solid var(--g);padding-right:4px}
+.pitch{color:var(--mut);max-width:520px;margin-bottom:30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:var(--card);transition:.2s transform,.2s border-color,.2s box-shadow}
+.btn:hover{transform:translateY(-2px);border-color:var(--g)}
+.btn.p{background:var(--g);color:#06130b;border-color:var(--g)}
+.btn.p:hover{box-shadow:0 8px 30px rgba(63,207,122,.35)}
+.photo{position:relative;justify-self:center;width:min(380px,82vw);aspect-ratio:4/5}
+.photo::before{content:"";position:absolute;inset:-14px;border-radius:30px;background:conic-gradient(from 0deg,var(--g),var(--amb),var(--g2),var(--g));filter:blur(22px);opacity:.45;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo img{position:relative;width:100%;height:100%;object-fit:cover;object-position:42% 30%;border-radius:26px;border:1px solid var(--line)}
+.chip{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 13px;font-size:.78rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:float 5s ease-in-out infinite}
+.chip b{color:var(--g)}
+.c1{left:-26px;top:14%}.c2{right:-22px;top:46%;animation-delay:-1.6s}.c3{left:6%;bottom:-16px;animation-delay:-3.2s}
+@keyframes float{50%{transform:translateY(-9px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo{order:-1;width:min(300px,70vw)}.c1{left:-8px}.c2{right:-8px}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:26px 20px;text-align:center}
+.stat strong{display:block;font-size:clamp(2rem,4.5vw,2.9rem);letter-spacing:-.03em;color:var(--g)}
+.stat span{color:var(--mut);font-size:.88rem}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* flow */
+.flowbox{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 22px;overflow:hidden}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative}
+.node{position:relative;text-align:center;padding:16px 8px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);font-size:.85rem;opacity:.35;transition:.45s}
+.node .ic{font-size:1.6rem;display:block;margin-bottom:6px}
+.node.on{opacity:1;border-color:var(--g);box-shadow:0 0 0 3px rgba(63,207,122,.15);transform:translateY(-4px)}
+.node small{display:block;color:var(--mut);font-size:.74rem;margin-top:3px}
+.msgs{margin-top:26px;min-height:84px;border-top:1px dashed var(--line);padding-top:18px;color:var(--mut);font-size:.92rem}
+.msgs q{display:block;color:var(--txt);quotes:none}
+.msgs q::before{content:"💬 "}
+.flownote{margin-top:12px;font-size:.78rem;color:var(--mut)}
+@media(max-width:760px){.flow{grid-template-columns:1fr}}
+
+/* experiencia */
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:28px;display:grid;gap:22px}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:24px;cursor:pointer;transition:.2s border-color}
+.job::before{content:"";position:absolute;left:-37px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--g);box-shadow:0 0 0 5px var(--bg)}
+.job:hover{border-color:var(--g)}
+.job h3{font-size:1.2rem}
+.job .sub{color:var(--g);font-size:.85rem;font-weight:600;margin-bottom:8px}
+.job ul{list-style:none;display:grid;gap:9px;margin-top:12px;max-height:0;overflow:hidden;opacity:0;transition:.45s}
+.job.open ul{max-height:700px;opacity:1}
+.job li{padding-left:22px;position:relative;color:var(--mut);font-size:.93rem}
+.job li::before{content:"→";position:absolute;left:0;color:var(--g)}
+.job .more{font-size:.8rem;color:var(--mut);margin-top:10px}
+.job.open .more{display:none}
+
+/* skills */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{font:inherit;font-size:.88rem;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;transition:.2s}
+.tabs button.on,.tabs button:hover{background:var(--g);color:#06130b;border-color:var(--g)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;min-height:120px;align-content:flex-start}
+.pills span{padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:.92rem;animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(8px)}}
+.marq{overflow:hidden;margin-top:34px;border-block:1px solid var(--line);padding:14px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq div{display:flex;gap:44px;width:max-content;animation:mq 28s linear infinite;color:var(--mut);font-weight:600;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* formacion */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:22px}
+.box small{color:var(--g);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+.box h3{font-size:1.05rem;margin:6px 0 4px}
+.box p{color:var(--mut);font-size:.88rem}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+
+/* contacto */
+.cta{text-align:center;background:linear-gradient(135deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:28px;padding:56px 22px}
+.cta h2{font-size:clamp(1.9rem,5vw,3rem)}
+.cta .btns{justify-content:center;margin-top:26px}
+footer{padding:34px 0;text-align:center;color:var(--mut);font-size:.82rem}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Alejandro Ruiz</h1>
-    <p>Mi espacio personal, bajo la marca Sano y Punto.</p>
-    <a class="card" href="/tesis/">
-      <strong>Tesis</strong>
-      <span>Presentación de mi trabajo de grado</span>
-    </a>
-  </main>
+<div class="progress" id="bar"></div>
+<div class="glow" id="glow"></div>
+
+<nav><div class="wrap">
+  <b>Alejandro<i>.</i>Ruiz</b>
+  <ul>
+    <li><a href="#impacto">Impacto</a></li>
+    <li><a href="#sistema">Cómo trabajo</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</div></nav>
+
+<main>
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="tag">Disponible para trabajo remoto</div>
+    <h1>Hola, soy <em>Alejandro Ruiz</em></h1>
+    <div class="role">Me dedico a <span id="typed"></span></div>
+    <p class="pitch">Especialista en IA, CRM y automatización. Convierto procesos manuales en sistemas con IA que atienden, organizan y hacen seguimiento sin que nadie tenga que estar encima.</p>
+    <div class="btns">
+      <a class="btn p" href="#contacto">Hablemos →</a>
+      <a class="btn" href="CV-Alejandro-Ruiz-ES.pdf" download>⬇ Hoja de vida (ES)</a>
+      <a class="btn" href="CV-Alejandro-Ruiz-EN.pdf" download>⬇ Resume (EN)</a>
+    </div>
+  </div>
+  <div class="photo">
+    <img src="foto.jpg" alt="Alejandro Ruiz sonriendo frente a su computador">
+    <div class="chip c1">🤖 <b>Agentes</b> de IA</div>
+    <div class="chip c2">⚙️ <b>Automatización</b></div>
+    <div class="chip c3">📍 Rionegro, Antioquia 🇨🇴</div>
+  </div>
+</div></header>
+
+<section id="impacto"><div class="wrap">
+  <div class="eyebrow rv">Resultados reales</div>
+  <h2 class="rv">Lo que he hecho, en números</h2>
+  <p class="lead rv">Cifras de mi trabajo en Leadtion y en e-commerce. Sin adornos.</p>
+  <div class="stats">
+    <div class="stat rv"><strong data-n="16">0</strong><span>cuentas de clientes administradas en un CRM white-label</span></div>
+    <div class="stat rv"><strong data-n="5" data-s="+">0</strong><span>marcas con publicidad digital gestionada</span></div>
+    <div class="stat rv"><strong data-n="60" data-p="COP " data-s=" M+">0</strong><span>invertidos en pauta digital</span></div>
+    <div class="stat rv"><strong data-n="10000" data-p="USD " data-s="+" data-f="1">0</strong><span>en ventas con una marca de cuidado personal que cofundé</span></div>
+  </div>
+</div></section>
+
+<section id="sistema"><div class="wrap">
+  <div class="eyebrow rv">Así trabajo</div>
+  <h2 class="rv">Un agente de IA que atiende por mí</h2>
+  <p class="lead rv">Así funciona uno de los sistemas que diseño para Leadtion: desde que llega un lead hasta que queda una cita agendada, sin intervención humana.</p>
+  <div class="flowbox rv">
+    <div class="flow" id="flow">
+      <div class="node"><span class="ic">📲</span>Llega el lead<small>WhatsApp o Instagram</small></div>
+      <div class="node"><span class="ic">🤖</span>Responde el agente<small>IA conversacional</small></div>
+      <div class="node"><span class="ic">✅</span>Precalifica<small>presupuesto, zona, interés</small></div>
+      <div class="node"><span class="ic">📅</span>Agenda la cita<small>en el calendario</small></div>
+      <div class="node"><span class="ic">🗂️</span>Se organiza en el CRM<small>pipeline, tags, seguimiento</small></div>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="flownote">Ilustración del proceso; las conversaciones del ejemplo son de muestra, no de clientes reales.</div>
+  </div>
+</div></section>
+
+<section id="experiencia"><div class="wrap">
+  <div class="eyebrow rv">Trayectoria</div>
+  <h2 class="rv">Experiencia</h2>
+  <p class="lead rv">Toca una tarjeta para ver el detalle.</p>
+  <div class="tl">
+    <article class="job rv open">
+      <h3>Leadtion · IA, CRM y automatización</h3>
+      <div class="sub">CRM white-label GoHighLevel · inmobiliarios en Florida, EE. UU.</div>
+      <ul>
+        <li>Administro un CRM white-label de GoHighLevel con 16 cuentas de clientes (agentes inmobiliarios en Florida).</li>
+        <li>Diseño agentes de IA que conversan con leads por WhatsApp e Instagram, los precalifican y agendan citas sin intervención humana.</li>
+        <li>Construyo pipelines, campos personalizados, etiquetas y workflows para que cada lead quede organizado y con seguimiento.</li>
+        <li>Automaticé tareas administrativas con IA: una app interna de contratos, firmas electrónicas y facturación, y un tablero de salud de clientes.</li>
+        <li>Configuré monitoreo automático de cuentas con alertas en Slack, para detectar problemas antes de que el cliente los note.</li>
+        <li>Resuelvo el soporte diario de clientes y las configuraciones de A2P y WhatsApp Business.</li>
+      </ul>
+      <div class="more">Ver detalle ↓</div>
+    </article>
+    <article class="job rv">
+      <h3>E-commerce y marca propia</h3>
+      <div class="sub">Shopify · publicidad digital · cofundador</div>
+      <ul>
+        <li>Operé tiendas Shopify de punta a punta: catálogo, precios, pedidos y flujos con el cliente.</li>
+        <li>Automaticé correos y captura de datos con Shopify Flow y armé modelos de precios en hojas de cálculo a partir de ventas.</li>
+        <li>Gestioné publicidad digital para más de 5 marcas, con más de COP 60 millones invertidos.</li>
+        <li>Cofundé y escalé una marca de cuidado personal hasta superar los USD 10.000 en ventas.</li>
+      </ul>
+      <div class="more">Ver detalle ↓</div>
+    </article>
+    <article class="job rv">
+      <h3>Atención al cliente en inglés</h3>
+      <div class="sub">Call center de alto volumen</div>
+      <ul>
+        <li>Atendí clientes por teléfono en inglés en un call center de alto volumen.</li>
+      </ul>
+      <div class="more">Ver detalle ↓</div>
+    </article>
+  </div>
+</div></section>
+
+<section id="habilidades"><div class="wrap">
+  <div class="eyebrow rv">Caja de herramientas</div>
+  <h2 class="rv">Habilidades</h2>
+  <p class="lead rv">Elige un área.</p>
+  <div class="tabs rv" id="tabs"></div>
+  <div class="pills" id="pills"></div>
+  <div class="marq"><div id="marq"></div></div>
+</div></section>
+
+<section id="formacion"><div class="wrap">
+  <div class="eyebrow rv">Formación e idiomas</div>
+  <h2 class="rv">Siempre aprendiendo</h2>
+  <div class="grid3" style="margin-top:28px">
+    <div class="box rv"><small>Negocios digitales</small><h3>ESIC Business &amp; Marketing School</h3><p>Mi trabajo de grado fue sobre el efecto hype. <a href="/tesis/" style="color:var(--g)">Ver la presentación →</a></p></div>
+    <div class="box rv"><small>Administración de empresas</small><h3>Fundación Universitaria Ceipa</h3><p>Formación en gestión de negocios.</p></div>
+    <div class="box rv"><small>2023</small><h3>Curso de marketing digital · Aleph</h3><p>Base de la publicidad digital que luego apliqué en marcas reales.</p></div>
+    <div class="box rv"><small>Idiomas</small><h3>Español nativo · Inglés C1</h3><p>Trabajo cómodo con equipos y clientes en inglés.</p></div>
+  </div>
+</div></section>
+
+<section id="contacto"><div class="wrap">
+  <div class="cta rv">
+    <div class="eyebrow">¿Trabajamos juntos?</div>
+    <h2>Cuéntame qué proceso quieres dejar de hacer a mano</h2>
+    <p class="lead" style="margin:12px auto 0">Trabajo 100 % remoto desde Rionegro, Antioquia (Colombia).</p>
+    <div class="btns">
+      <a class="btn p" href="https://wa.me/573002028326" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" href="mailto:alejandroruizarenas77@gmail.com">Correo</a>
+      <a class="btn" href="https://linkedin.com/in/alejandroruiz77" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="CV-Alejandro-Ruiz-ES.pdf" download>⬇ Hoja de vida</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer>© <span id="yr"></span> Alejandro Ruiz · Hecho con IA y mucho café</footer>
+
+<script>
+// barra de progreso y brillo que sigue al cursor
+const bar=document.getElementById('bar'),glow=document.getElementById('glow');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// texto que se escribe solo
+const roles=['automatizar procesos con IA','administrar CRM como GoHighLevel','crear agentes que atienden leads','operar tiendas Shopify','ordenar el back-office'];
+const t=document.getElementById('typed');let ri=0,ci=0,del=false;
+(function type(){const w=roles[ri];t.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,55)}
+  else if(!del){del=true;setTimeout(type,1500)}
+  else if(ci>0){ci--;setTimeout(type,28)}
+  else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300)}})();
+
+// aparecer al hacer scroll + contadores
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  const n=e.target.querySelector('[data-n]');if(n&&!n.dataset.d){n.dataset.d=1;count(n)}io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function count(el){const to=+el.dataset.n,p=el.dataset.p||'',s=el.dataset.s||'',f=el.dataset.f;const t0=performance.now();
+  (function s2(now){const k=Math.min(1,(now-t0)/1600),v=Math.round(to*(1-Math.pow(1-k,3)));
+    el.textContent=p+(f?v.toLocaleString('es-CO'):v)+(k===1?s:'');if(k<1)requestAnimationFrame(s2)})(t0)}
+
+// flujo animado del agente de IA
+const nodes=[...document.querySelectorAll('#flow .node')],msgs=document.getElementById('msgs');
+const text=[
+ '<q>Lead: “Hola, vi su anuncio de casas en Orlando, ¿siguen disponibles?”</q>Entra por WhatsApp a cualquier hora.',
+ '<q>Agente: “¡Hola! Claro que sí. ¿Buscas para vivir o para invertir?”</q>Responde al instante, en el idioma del lead.',
+ '<q>Agente: “¿Qué presupuesto manejas y en qué zona?”</q>Hace las preguntas clave y descarta lo que no encaja.',
+ '<q>Agente: “Tengo el jueves a las 3 p. m. o el viernes a las 10 a. m.”</q>Agenda sin que el agente humano intervenga.',
+ '<q>CRM: lead etiquetado, en la etapa correcta y con seguimiento programado.</q>Todo queda ordenado para el equipo.'];
+let fi=0;function step(){nodes.forEach((n,i)=>n.classList.toggle('on',i<=fi));msgs.innerHTML=text[fi];fi=(fi+1)%nodes.length;}
+step();setInterval(step,2600);
+
+// habilidades por área
+const areas={
+ 'IA':['Agentes de IA y flujos con IA','Claude','ChatGPT','Automatización con IA del back-office'],
+ 'CRM':['Administración de CRM (GoHighLevel)','Pipelines y workflows','Campos personalizados y etiquetas','A2P y WhatsApp Business'],
+ 'Automatización':['n8n','Make','Zapier','Pabbly','ManyChat','Automatización de procesos y back-office'],
+ 'E-commerce':['Operación de tiendas Shopify','Shopify Flow','Modelos de precios en hojas de cálculo','Publicidad digital'],
+ 'Operación':['Excel y Google Sheets','Soporte y atención al cliente','Solución de problemas','Slack']};
+const tabs=document.getElementById('tabs'),pills=document.getElementById('pills');
+function show(k){[...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===k));
+  pills.innerHTML=areas[k].map((x,i)=>`<span style="animation-delay:${i*60}ms">${x}</span>`).join('')}
+Object.keys(areas).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);tabs.appendChild(b)});
+show('IA');
+const tools=['GoHighLevel','n8n','Make','Zapier','Pabbly','ManyChat','Shopify','Shopify Flow','Claude','ChatGPT','Slack','Google Sheets','Excel'];
+document.getElementById('marq').innerHTML=[...tools,...tools].map(x=>`<span>${x}</span>`).join('');
+
+// tarjetas de experiencia
+document.querySelectorAll('.job').forEach(j=>j.addEventListener('click',()=>j.classList.toggle('open')));
+</script>
 </body>
 </html>
