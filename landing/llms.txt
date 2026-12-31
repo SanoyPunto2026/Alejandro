@@ -1,15 +1,12 @@
 # Alejandro Ruiz
-AI automation and CRM specialist (GoHighLevel). Rionegro, Antioquia, Colombia. Remote. Spanish native, English C1.
+> AI automation and CRM specialist, GoHighLevel (GHL) expert. Remote, based in Rionegro, Colombia. Spanish (native), English (C1).
 
-- Administers a white-label GoHighLevel CRM with 16 client accounts.
-- Designs AI agents that pre-qualify leads on WhatsApp and Instagram and book appointments.
-- Tools: GoHighLevel, n8n, Make, Zapier, Pabbly, ManyChat, Shopify, Claude, ChatGPT.
+- AI agents that qualify leads and book appointments on WhatsApp and Instagram
+- GoHighLevel CRM administration (16 client accounts), pipelines, workflows, A2P, WhatsApp Business
+- Automation: n8n, Make, Zapier, Pabbly, ManyChat
+- E-commerce (Shopify), paid advertising, digital products, marketing strategy
+- Experience: Leadtion (2026 – present), Belleza Frenesí, Kumbre Digital, Digital Sheets, Teleperformance
 
-Resume (AI): https://alejo.sanoypunto.app/CV-Alejandro-Ruiz-EN.pdf
-Resume (CRM): https://alejo.sanoypunto.app/CV-Alejandro-Ruiz-CRM-EN.pdf
-LinkedIn: https://linkedin.com/in/alejandroruiz77
-
-## Projects
-- Sano & Punto (AI nutrition app): https://sanoypunto.app
-- Belleza Frenesí (Shopify e-commerce): https://bellezafrenesi.co
-- Thesis, The Hype Effect: https://alejo.sanoypunto.app/tesis/
+- Instagram: @alejandroruiz_ar · @sanoypunto.app
+- English page and resume: https://alejo.sanoypunto.app/en/
+- Página y hoja de vida en español: https://alejo.sanoypunto.app/
