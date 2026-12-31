@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alejo.sanoypunto.app/sitemap.xml
