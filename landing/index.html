@@ -46,7 +46,7 @@ background:linear-gradient(100deg,#fff 10%,var(--g) 35%,var(--c) 55%,var(--v) 75
 .person img{display:block;width:100%;height:auto;max-height:84svh;object-fit:contain;object-position:bottom;
 animation:enter 1.2s cubic-bezier(.2,.8,.2,1)}
 @keyframes enter{from{transform:translateY(60px) scale(1.06)}}
-.person picture{display:block;filter:drop-shadow(-14px 0 26px rgba(61,245,160,.45)) drop-shadow(14px 0 30px rgba(139,123,255,.5))}
+.person picture{display:block;filter:drop-shadow(-18px 0 44px rgba(61,245,160,.24)) drop-shadow(18px 0 48px rgba(139,123,255,.3))}
 .ring{position:absolute;left:50%;top:46%;width:118%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;z-index:-1;
 background:conic-gradient(from 0deg,transparent,var(--g),transparent 30%,var(--v),transparent 62%,var(--c),transparent);
 -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0);animation:spin 12s linear infinite}
@@ -132,6 +132,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:34px 0}
 .tall{grid-row:span 2}.collage img{object-position:center 30%}.wide{grid-column:span 2}
 @media(max-width:760px){.works{grid-template-columns:1fr}.collage{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
 .ic{width:1em;height:1em;vertical-align:-.14em;flex:none}.node i .ic{width:26px;height:26px}
+.person picture{position:relative;z-index:1}.person .chip{z-index:2}.side{z-index:3}.side .tag,.side h1{position:relative;z-index:3}.side .tag{background:rgba(9,13,16,.86)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em}
 </style>
 </head>
 <body>
@@ -149,7 +150,7 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:34px 0}
  </div>
  <div class="person">
   <div class="ring"></div>
-  <picture><img src="/alejo.png?v=3" width="640" height="968" alt="Alejandro Ruiz, especialista en IA, CRM y automatización" fetchpriority="high"></picture>
+  <picture><img src="/alejo.png?v=6" width="780" height="1180" alt="Alejandro Ruiz, especialista en IA, CRM y automatización" fetchpriority="high"></picture>
   <span class="chip k1">Agentes de IA</span><span class="chip k2">GoHighLevel</span><span class="chip k3">n8n · Make · Zapier</span><span class="chip k4">Inglés C1</span>
  </div>
  <div class="side right wrap">
